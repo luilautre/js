@@ -8,13 +8,16 @@
   <p id="id" style="font-size: 20px;"></p>
 
   <script>
-    const key = "unique_id";
-    let id = localStorage.getItem(key);
-    if (!id) {
-      id = crypto.randomUUID();
-      localStorage.setItem(key, id);
-    }
-    document.getElementById("id").textContent = id;
-  </script>
+  const key = "unique_id";
+  let id = localStorage.getItem(key);
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem(key, id);
+  }
+  document.getElementById("id").textContent = id;
+
+  // Envoie l'ID au parent via postMessage
+  window.parent.postMessage({ type: "unique_id", id: id }, "*");
+</script>
 </body>
 </html>
