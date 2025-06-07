@@ -9,6 +9,9 @@ class GestionUtilisateursExtension {
     return {
       id: 'gestionUtilisateurs',
       name: 'Gestion Utilisateurs',
+      color1: '#FF5733',   // Couleur principale du bloc
+      color2: '#C70039',   // Couleur plus foncée (facultatif)
+      color3: '#900C3F',   // Couleur encore plus foncée (facultatif)
       blocks: [
         {
           opcode: 'connexion',
