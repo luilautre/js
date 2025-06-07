@@ -1,68 +1,60 @@
 class GestionUtilisateursExtension {
+  constructor() {
+    this.comptes = {
+      "luilautre": "Baga1332&JEU"
+    };
+  }
+
   getInfo() {
     return {
       id: 'gestionUtilisateurs',
       name: 'Gestion Utilisateurs',
       blocks: [
         {
-          opcode: 'isValid',
+          opcode: 'connexion',
           blockType: Scratch.BlockType.BOOLEAN,
-          text: 'est valide ? [valid]',
+          text: 'connexion [user] [pass]',
           arguments: {
-            valid: {
-              type: Scratch.ArgumentType.STRING,
-              defaultValue: ''
-            }
+            user: { type: Scratch.ArgumentType.STRING, defaultValue: '' },
+            pass: { type: Scratch.ArgumentType.STRING, defaultValue: '' }
           }
         },
         {
-          opcode: 'newUser',
+          opcode: 'ajouterCompte',
           blockType: Scratch.BlockType.COMMAND,
-          text: 'nouvel utilisateur [name] [mdp]',
+          text: 'ajouter compte [user] [pass]',
           arguments: {
-            name: {
-              type: Scratch.ArgumentType.STRING,
-              defaultValue: ''
-            },
-            mdp: {
-              type: Scratch.ArgumentType.STRING,
-              defaultValue: ''
-            }
+            user: { type: Scratch.ArgumentType.STRING, defaultValue: '' },
+            pass: { type: Scratch.ArgumentType.STRING, defaultValue: '' }
           }
         },
         {
-          opcode: 'changeMdp',
-          blockType: Scratch.BlockType.COMMAND,
-          text: 'changer mdp de [name] vers [mdp]',
-          arguments: {
-            name: {
-              type: Scratch.ArgumentType.STRING,
-              defaultValue: ''
-            },
-            mdp: {
-              type: Scratch.ArgumentType.STRING,
-              defaultValue: ''
-            }
-          }
+          opcode: 'comptesJSON',
+          blockType: Scratch.BlockType.REPORTER,
+          text: 'comptes (JSON)'
         }
       ]
     };
   }
 
-  // Implémentations des blocs
-  isValid(args) {
-    // Remplacez cette ligne par la vérification de validité réelle
-    return args.valid === 'ok';
+  connexion(args) {
+    const { user, pass } = args;
+    if (this.comptes[user] && this.comptes[user] === pass) {
+      return true;
+    } else {
+      return false;
+    }
   }
 
-  newUser(args) {
-    // Remplacez cette ligne par le code pour créer un utilisateur
-    console.log(`Nouvel utilisateur : ${args.name} avec mdp ${args.mdp}`);
+  ajouterCompte(args) {
+    const { user, pass } = args;
+    if (user && pass) {
+      this.comptes[user] = pass;
+    }
   }
 
-  changeMdp(args) {
-    // Remplacez cette ligne par le code pour changer le mdp
-    console.log(`Changement de mdp pour ${args.name} vers ${args.mdp}`);
+  comptesJSON() {
+    return JSON.stringify(this.comptes);
   }
 }
 
