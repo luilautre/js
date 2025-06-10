@@ -12,6 +12,13 @@ class GestionUtilisateursExtension {
       color3: '#900C3F',   // Couleur encore plus foncée (facultatif)
       blocks: [
         {
+          opcode: 'supprimerCompte',
+          blockType: Scratch.BlockType.COMMAND,
+          text: 'supprimer compte [user]',
+          arguments: {
+            user: { type: Scratch.ArgumentType.STRING, defaultValue: '' }
+        }
+        {
           opcode: 'connexion',
           blockType: Scratch.BlockType.BOOLEAN,
           text: 'connexion [user] [pass]',
