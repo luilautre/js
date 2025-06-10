@@ -1,4 +1,4 @@
-class GestionUtilisateursExtension {
+class GestionU ilisateursExtension {
   constructor() {
     this.comptes = {};
   }
@@ -44,7 +44,12 @@ class GestionUtilisateursExtension {
       ]
     };
   }
-
+  supprimerCompte(args) {
+    const { user } = args;
+    if (user!="") {
+      delete compte.user;
+    }
+  
   connexion(args) {
     const { user, pass } = args;
     if (this.comptes[user] && this.comptes[user] === pass) {
@@ -61,11 +66,7 @@ class GestionUtilisateursExtension {
     }
   }
 
-  supprimerCompte(args) {
-    const { user } = args;
-    if (user!="") {
-      delete compte.user;
-    }
+
   }
   comptesJSON() {
     return JSON.stringify(this.comptes);
