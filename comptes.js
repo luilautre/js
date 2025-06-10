@@ -63,8 +63,8 @@ class GestionUtilisateursExtension {
 
   supprimerCompte(args) {
     const { user } = args;
-    if (user) {
-      this.comptes[user] = "";
+    if (user!="") {
+      delete compte.user;
     }
   }
   comptesJSON() {
