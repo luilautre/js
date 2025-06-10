@@ -1,8 +1,6 @@
 class GestionUtilisateursExtension {
   constructor() {
-    this.comptes = {
-      "luilautre": "Baga1332&JEU"
-    };
+    this.comptes = {};
   }
 
   getInfo() {
