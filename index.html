@@ -11,7 +11,22 @@
 
   <!-- Contenu ici -->
   <p>Contenu :</p>
-  <iframe id="mbtlps1d6phlha" src="https://www.web-stat.fr/stats/all-in-one.htm?oc=29f2165556f215de270758277fe789e6&embed=1&frame_id=mbtlps1d6phlha&nm=3&embedReport=recentVisitsMap" style="border:0; width:800; height:Auto; overflow:noscroll;"></iframe><script>window.addEventListener("message",function(event){if(event.origin==="https://www.web-stat.fr" && event.data.frameId){document.getElementById(event.data.frameId).style.height=event.data.height+"px";}});</script>
+  <iframe
+  id="mbtlps1d6phlha"
+  src="https://www.web-stat.fr/stats/all-in-one.htm?oc=29f2165556f215de270758277fe789e6&embed=1&frame_id=mbtlps1d6phlha&nm=3&embedReport=recentVisitsMap"
+  style="border: 0; width: 100%; height: 600px; overflow: hidden; max-width: 100%;"
+  scrolling="no"
+  allowfullscreen
+  loading="lazy"
+></iframe>
+<script>
+  window.addEventListener("message", function (event) {
+    if (event.origin === "https://www.web-stat.fr" && event.data.frameId && event.data.height) {
+      const frame = document.getElementById(event.data.frameId);
+      if (frame) frame.style.height = event.data.height + "px";
+    }
+  });
+</script>
   <script src="script.js"></script>
 </body>
 </html>
