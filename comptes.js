@@ -1,4 +1,4 @@
-class GestionU ilisateursExtension {
+class GestionUtilisateursExtension {
   constructor() {
     this.comptes = {};
   }
@@ -7,9 +7,9 @@ class GestionU ilisateursExtension {
     return {
       id: 'gestionUtilisateurs',
       name: 'Gestion Utilisateurs',
-      color1: '#FF5733',   // Couleur principale du bloc
-      color2: '#C70039',   // Couleur plus foncée (facultatif)
-      color3: '#900C3F',   // Couleur encore plus foncée (facultatif)
+      color1: '#FF5733',
+      color2: '#C70039',
+      color3: '#900C3F',
       blocks: [
         {
           opcode: 'supprimerCompte',
@@ -17,7 +17,8 @@ class GestionU ilisateursExtension {
           text: 'supprimer compte [user]',
           arguments: {
             user: { type: Scratch.ArgumentType.STRING, defaultValue: '' }
-        }
+          }
+        },
         {
           opcode: 'connexion',
           blockType: Scratch.BlockType.BOOLEAN,
@@ -44,19 +45,17 @@ class GestionU ilisateursExtension {
       ]
     };
   }
+
   supprimerCompte(args) {
     const { user } = args;
-    if (user!="") {
-      delete compte.user;
+    if (user !== '') {
+      delete this.comptes[user];
     }
-  
+  }
+
   connexion(args) {
     const { user, pass } = args;
-    if (this.comptes[user] && this.comptes[user] === pass) {
-      return true;
-    } else {
-      return false;
-    }
+    return this.comptes[user] === pass;
   }
 
   ajouterCompte(args) {
@@ -66,8 +65,6 @@ class GestionU ilisateursExtension {
     }
   }
 
-
-  }
   comptesJSON() {
     return JSON.stringify(this.comptes);
   }
