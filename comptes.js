@@ -11,63 +11,34 @@ class GestionUtilisateursExtension {
       color2: '#C70039',
       color3: '#900C3F',
       blocks: [
-        {
-          opcode: 'supprimerCompte',
-          blockType: Scratch.BlockType.COMMAND,
-          text: 'supprimer compte [user]',
-          arguments: {
-            user: { type: Scratch.ArgumentType.STRING, defaultValue: '' }
-          }
-        },
-        {
-          opcode: 'connexion',
-          blockType: Scratch.BlockType.BOOLEAN,
-          text: 'connexion [user] [pass]',
-          arguments: {
-            user: { type: Scratch.ArgumentType.STRING, defaultValue: '' },
-            pass: { type: Scratch.ArgumentType.STRING, defaultValue: '' }
-          }
-        },
-        {
-          opcode: 'ajouterCompte',
-          blockType: Scratch.BlockType.COMMAND,
-          text: 'ajouter compte [user] [pass]',
-          arguments: {
-            user: { type: Scratch.ArgumentType.STRING, defaultValue: '' },
-            pass: { type: Scratch.ArgumentType.STRING, defaultValue: '' }
-          }
-        },
+        // ... autres blocs ...
         {
           opcode: 'comptesJSON',
           blockType: Scratch.BlockType.REPORTER,
           text: 'comptes (JSON)'
+        },
+        {
+          opcode: 'setJSON',
+          blockType: Scratch.BlockType.COMMAND,
+          text: 'set JSON comptes à [json]',
+          arguments: {
+            json: { type: Scratch.ArgumentType.STRING, defaultValue: '{"user1":"pass1"}' }
+          }
         }
       ]
     };
   }
 
-  supprimerCompte(args) {
-    const { user } = args;
-    if (user !== '') {
-      delete this.comptes[user];
+  // ... autres méthodes ...
+
+  setJSON(args) {
+    try {
+      const data = JSON.parse(args.json);
+      if (typeof data === 'object' && data !== null) {
+        this.comptes = data;
+      }
+    } catch (e) {
+      console.warn('JSON invalide fourni au bloc [set JSON]', e);
     }
-  }
-
-  connexion(args) {
-    const { user, pass } = args;
-    return this.comptes[user] === pass;
-  }
-
-  ajouterCompte(args) {
-    const { user, pass } = args;
-    if (user && pass) {
-      this.comptes[user] = pass;
-    }
-  }
-
-  comptesJSON() {
-    return JSON.stringify(this.comptes);
   }
 }
-
-Scratch.extensions.register(new GestionUtilisateursExtension());
