@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Page Jeu Personnalisée</title>
+  <style id="dynamic-style">
+    body {
+      margin: 0;
+      padding: 2em;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    #jeu-btn {
+      margin-top: 2em;
+      padding: 1em 2em;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="titre">Chargement...</h1>
+  <p id="description">Veuillez patienter</p>
+  <button id="jeu-btn" style="display:none;">Lancer le jeu</button>
+
+  <script>
+    window.addEventListener('message', (event) => {
+      const data = event.data;
+      if (typeof data !== 'object') return;
+
+      const { nom, description, urlImageFond, couleurTexte, couleurFond, urlJeu } = data;
+
+      document.getElementById('titre').textContent = nom || "Sans nom";
+      document.getElementById('description').textContent = description || "Pas de description";
+
+      // Style dynamique
+      const style = document.getElementById('dynamic-style');
+      style.innerHTML += `
+        body {
+          background-color: ${couleurFond || "#222"};
+          color: ${couleurTexte || "#eee"};
+          background-image: url('${urlImageFond || ""}');
+          background-size: cover;
+          background-position: center;
+        }
+        #jeu-btn {
+          background-color: ${couleurTexte || "#eee"};
+          color: ${couleurFond || "#222"};
+        }
+      `;
+
+      // Bouton de jeu
+      if (urlJeu) {
+        const btn = document.getElementById('jeu-btn');
+        btn.style.display = 'inline-block';
+        btn.onclick = () => {
+          window.open(urlJeu, '_blank');
+        };
+      }
+    });
+  </script>
+</body>
+</html>
