@@ -64,7 +64,7 @@ class GestionUtilisateursExtension {
 
   ajouterCompte(args) {
     const { user, pass } = args;
-    if (user && pass && !this.comptes[user]) {
+    if (user && pass) {
       this.comptes[user] = pass;
     }
   }
@@ -92,7 +92,7 @@ class GestionUtilisateursExtension {
     const { json } = args;
     try {
       const obj = JSON.parse(json);
-      if (typeof obj === 'object' && obj !== null) {
+      if (typeof obj === 'object') {
         this.comptes = obj;
       }
     } catch (e) {
@@ -101,5 +101,4 @@ class GestionUtilisateursExtension {
   }
 }
 
-// Nécessaire pour que TurboWarp reconnaisse l’extension
 Scratch.extensions.register(new GestionUtilisateursExtension());
