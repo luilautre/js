@@ -1,0 +1,46 @@
+#!/bin/bash
+# /usr/bin/push
+
+REPO="."
+
+read -p "Repo (Default: $REPO): " input_repo
+REPO=${input_repo:-$REPO}
+
+cd "$REPO" || { echo "Failed to navigate to $REPO"; exit 1; }
+
+me=$(gh api user -q .login) || { echo "gh non authentifié"; exit 1; }
+
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    echo "Pas dans un repo git"
+    read -p "Initialiser un repo ? (y/N): " init
+    if [ "$init" = "y" ]; then
+        git init || exit 1
+    else
+        exit 1
+    fi
+elif ! remote=$(git remote get-url origin 2>/dev/null); then
+    echo "Repo git sans origin"
+    read -p "URL du remote à ajouter: " url
+    git remote add origin "$url" || exit 1
+else
+    owner=$(echo "$remote" | sed -E 's#.*(github\.com[:/])##; s#/.+##; s#\.git$##')
+    if [ "$owner" != "$me" ]; then
+        echo "Repo github pas à moi"
+        read -p "Branch : " input_branch
+        BRANCH=${input_branch:-"feature/$(whoami)"}
+        git checkout -b "$BRANCH" || exit 1
+    fi
+fi
+
+git add -A
+
+read -p "Commit message (Default: 'Default Commit message'): " input_msg
+COMMIT_MSG=${input_msg:-"Default Commit message"}
+git commit -m "$COMMIT_MSG"
+
+if [ -n "$BRANCH" ]; then
+    # repo pas à moi : pousser sur notre branche
+    git push -u origin "$BRANCH"
+else
+    git push
+fi
